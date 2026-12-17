@@ -1,8 +1,46 @@
-# SYNQT iOS SDK
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/synqt-logo-negative.svg">
+    <img alt="Synqt" src="docs/images/synqt-logo-positive.svg" width="160">
+  </picture>
+</p>
+
+# SYNQT iOS SDK (payment sheet)
+
+This package is the payment sheet and the `SynqtSDK` umbrella. It depends on [synqt-ios-core](https://github.com/synqt-pay/synqt-ios-core), the models and client, which Swift Package Manager installs with it. An app that does not show the sheet can depend on `synqt-ios-core` alone.
 
 Take payments (SYNQT payins) in an iOS app. The SDK can show a Synqt-branded payment sheet that asks the payer for exactly the details their payment method needs, send the payment, and tell you what to do next. You don't build or maintain any payment forms.
 
-It covers SYNQT API version 2 (spec 2.84): the direct API for all payment methods except CARD, and the hosted Payment Web App. CARD comes from a separate card add-on, available on request from SYNQT to PCI DSS compliant merchants. It is the iOS counterpart of the [SYNQT Android SDK](https://github.com/synqt-pay/synqt-android): the same API, the same payment sheet, the same field rules and the same wording.
+It covers SYNQT API version 2 (spec 2.84): the direct API for all payment methods except CARD, and the hosted Payment Web App. CARD comes from a separate card add-on, available on request from SYNQT to PCI DSS compliant merchants. It is the iOS counterpart of the [SYNQT Android SDK](https://github.com/synqt-pay/synqt-android-ui): the same API, the same payment sheet, the same field rules and the same wording.
+
+## How the packages fit together
+
+The SYNQT iOS SDK is three packages, so an app includes only what it uses.
+
+| Package | What it holds | Needs | Use it when |
+|---|---|---|---|
+| [synqt-ios-core](https://github.com/synqt-pay/synqt-ios-core) | The API models and client, and nothing else. No UI. The only package that talks to SYNQT. | Nothing from SYNQT but the API. | You build your own checkout screens, or you only call SYNQT from code, such as a service or a background job. |
+| **synqt-ios-ui** (this package) | The payment sheet, its forms, strings, colours and fonts, and the hosted Payment Web App view. | Core | You want SYNQT to draw the payment sheet. This covers every payment method except CARD. |
+| [synqt-ios-card](https://github.com/synqt-pay/synqt-ios-card) | The card fields only: they draw, check and encrypt the card details. | UI (and so Core) | You are PCI DSS compliant, SYNQT has enabled CARD for your merchant account, and you want the sheet to take card payments. |
+
+**Core** is the only package that makes calls to SYNQT, so any app that creates payins or reads their status needs it. It works on its own, with no UI and no card code.
+
+**UI** holds only the payment sheet and requires Core. Swift Package Manager installs Core with it, so you add only `synqt-ios-ui`.
+
+**Card** holds only the card fields and requires UI, and so Core. The UI package keeps the header, order summary, Pay button, errors and next steps; Card draws, checks and encrypts the card details and hands them back encrypted. Swift Package Manager installs UI and Core with it. Use the same release of all three. Card is available on request from SYNQT to PCI DSS compliant merchants. An app without it contains no card code, and neither Core nor UI ever sees a card number.
+
+
+<!--
+## Screenshots
+
+| Payment sheet (phone, light) | Payment sheet (phone, dark) | Payment sheet (tablet) |
+|---|---|---|
+| ![Payment sheet on a phone, light](docs/screenshots/payment-sheet-phone-light.png) | ![Payment sheet on a phone, dark](docs/screenshots/payment-sheet-phone-dark.png) | ![Payment sheet on a tablet](docs/screenshots/payment-sheet-tablet-light.png) |
+
+| Next step (QR code) | Pay offline (How to pay) | Field error |
+|---|---|---|
+| ![Next step with a QR code](docs/screenshots/next-step-qr.png) | ![How to pay offline](docs/screenshots/pay-offline.png) | ![A field error from SYNQT](docs/screenshots/field-error.png) |
+-->
 
 ## Requirements
 
@@ -16,12 +54,12 @@ No third-party dependencies.
 
 The SDK is a Swift package, installed from GitHub by version tag.
 
-- **Xcode:** **File > Add Package Dependencies**, enter `https://github.com/synqt-pay/synqt-ios.git`, choose **Up to Next Minor Version** from `0.1.0`, and add the `SynqtSDK` library to your app target.
+- **Xcode:** **File > Add Package Dependencies**, enter `https://github.com/synqt-pay/synqt-ios-ui.git`, choose **Up to Next Minor Version** from `0.1.0`, and add the `SynqtSDK` library to your app target.
 - **Package.swift:**
 
   ```swift
-  dependencies: [.package(url: "https://github.com/synqt-pay/synqt-ios.git", .upToNextMinor(from: "0.1.0"))],
-  targets: [.target(name: "App", dependencies: [.product(name: "SynqtSDK", package: "synqt-ios")])]
+  dependencies: [.package(url: "https://github.com/synqt-pay/synqt-ios-ui.git", .upToNextMinor(from: "0.1.0"))],
+  targets: [.target(name: "App", dependencies: [.product(name: "SynqtSDK", package: "synqt-ios-ui")])]
   ```
 
 Versions follow semantic versioning. Below 1.0, a minor release (0.2.0) may break the API, so **Up to Next Minor Version** takes only fixes; move to a new minor version on purpose. The card add-on, available to PCI DSS compliant merchants on request from SYNQT, needs the same release of this SDK.

@@ -1,4 +1,5 @@
 import SwiftUI
+@_spi(SynqtAddon) import SynqtCore
 
 // Synqt-styled views: the building blocks of the SDK's payment sheet, for apps that want their own screens to match.
 // Mobile type scale in Instrument Sans, spacing in 4, 8, 16 and 24pt, 12pt cards and inputs, 48pt pill buttons, a visible focus

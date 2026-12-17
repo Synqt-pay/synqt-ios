@@ -1,4 +1,5 @@
 import SwiftUI
+@_spi(SynqtAddon) import SynqtCore
 
 // For SYNQT's own add-ons, such as the card add-on. Apps never need it, and it may change in any release: it is SPI,
 // so only `@_spi(SynqtAddon) import SynqtSDK` sees it.

@@ -1,4 +1,5 @@
 import SwiftUI
+@_spi(SynqtAddon) import SynqtCore
 
 /// Frames in one loop of the Lottie file (60fps), and how far aqua runs behind magenta.
 let orbitLoop = 174.0

@@ -1,6 +1,7 @@
 import SwiftUI
 import XCTest
-@_spi(SynqtAddon) @testable import SynqtSDK
+@_spi(SynqtAddon) @testable import SynqtCore
+@_spi(SynqtAddon) @testable import SynqtUI
 
 final class AddonTests: XCTestCase {
     private struct Method: SheetMethod {

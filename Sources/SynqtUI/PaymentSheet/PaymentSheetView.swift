@@ -1,4 +1,5 @@
 import SwiftUI
+@_spi(SynqtAddon) import SynqtCore
 
 /// The value, unless it is blank or the "-" SYNQT sends for a detail it does not have.
 private func shown(_ value: String?) -> String? { value.flatMap { $0.isBlank || $0 == "-" ? nil : $0 } }

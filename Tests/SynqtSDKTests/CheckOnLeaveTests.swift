@@ -1,5 +1,6 @@
 import XCTest
-@testable import SynqtSDK
+@_spi(SynqtAddon) @testable import SynqtCore
+@_spi(SynqtAddon) @testable import SynqtUI
 
 final class CheckOnLeaveTests: XCTestCase {
     @MainActor

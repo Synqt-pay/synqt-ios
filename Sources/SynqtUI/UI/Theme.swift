@@ -1,5 +1,6 @@
 import CoreText
 import SwiftUI
+@_spi(SynqtAddon) import SynqtCore
 
 extension Color {
     init(rgb: UInt32, alpha: UInt32 = 0xFF) {

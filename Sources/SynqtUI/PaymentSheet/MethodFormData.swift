@@ -1,3 +1,5 @@
+import SynqtCore
+
 /// One entry per direct API payment method a payer can fill in, shown by `Payin.presentPaymentSheet`.
 let methodForms: [MethodForm] = [
     MethodForm("ABSA_PAY", "synqt_absa_pay", [
