@@ -1,4 +1,5 @@
 import SwiftUI
+@_spi(SynqtAddon) import SynqtCore
 
 /// The sheet's line icons: Phosphor Icons, Regular weight (@phosphor-icons/core 2.1.1, MIT licence, see
 /// THIRD_PARTY_NOTICES.md), on Phosphor's 256 by 256 grid.

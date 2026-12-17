@@ -8,6 +8,7 @@ func isReturn(_ url: URL, to returnURL: URL) -> Bool {
 #if canImport(UIKit)
 import UIKit
 import WebKit
+@_spi(SynqtAddon) import SynqtCore
 
 /// How the Payment Web App closed. Either way, ask `Payin.status()` where the payment stands.
 public enum PaymentAppResult: Equatable, Sendable {

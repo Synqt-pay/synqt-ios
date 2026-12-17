@@ -1,5 +1,6 @@
 import XCTest
-@testable import SynqtSDK
+@testable import SynqtUI
+import SynqtCore
 
 /// The same inputs, checked the same way, in every SYNQT SDK. Generated: add cases to the shared table, not here.
 final class FieldCasesTests: XCTestCase {

@@ -1,5 +1,6 @@
 import XCTest
-@testable import SynqtSDK
+@_spi(SynqtAddon) @testable import SynqtCore
+@_spi(SynqtAddon) @testable import SynqtUI
 
 /// Answers every request with the next status in `statuses` (the last one repeats) and counts the requests.
 private final class StubSYNQT: URLProtocol {

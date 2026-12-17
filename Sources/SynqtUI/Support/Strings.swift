@@ -1,4 +1,5 @@
 import Foundation
+@_spi(SynqtAddon) import SynqtCore
 
 #if SWIFT_PACKAGE
 let synqtBundle = Bundle.module

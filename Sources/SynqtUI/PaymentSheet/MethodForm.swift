@@ -1,4 +1,5 @@
 import Foundation
+@_spi(SynqtAddon) import SynqtCore
 
 /// How the payment sheet asks for a field. `operator` lists the banks or providers availablePaymentOptions returns for
 /// the method; `provider` lists the external providers of those banks.

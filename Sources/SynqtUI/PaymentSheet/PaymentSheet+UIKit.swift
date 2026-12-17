@@ -1,6 +1,7 @@
 #if canImport(UIKit)
 import SwiftUI
 import UIKit
+@_spi(SynqtAddon) import SynqtCore
 
 extension Payin {
     /**

@@ -1,4 +1,5 @@
 import SwiftUI
+@_spi(SynqtAddon) import SynqtCore
 
 /// What the sheet's order summary shows. `merchant` is nil when the token cannot read GET /merchant-info.
 struct PaymentSummary: Equatable {
