@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   test:
-    uses: synqt-pay/synqt-workflows/.github/workflows/ios.yml@shared-workflows
+    uses: synqt-pay/synqt-workflows/.github/workflows/ios.yml@main
     with:
       dir: ios-ui
       core-repo: synqt-pay/synqt-ios-core
