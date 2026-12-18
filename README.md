@@ -5,30 +5,39 @@
   </picture>
 </p>
 
-# SYNQT iOS SDK (payment sheet)
+# Synqt iOS SDK (payment sheet)
 
 This package is the payment sheet and the `SynqtSDK` umbrella. It depends on [synqt-ios-core](https://github.com/synqt-pay/synqt-ios-core), the models and client, which Swift Package Manager installs with it. An app that does not show the sheet can depend on `synqt-ios-core` alone.
 
-Take payments (SYNQT payins) in an iOS app. The SDK can show a Synqt-branded payment sheet that asks the payer for exactly the details their payment method needs, send the payment, and tell you what to do next. You don't build or maintain any payment forms.
+Take payments (Synqt payins) in an iOS app. The SDK can show a Synqt-branded payment sheet that asks the payer for exactly the details their payment method needs, send the payment, and tell you what to do next. You don't build or maintain any payment forms.
 
-It covers SYNQT API version 2 (spec 2.84): the direct API for all payment methods except CARD, and the hosted Payment Web App. CARD comes from a separate card add-on, available on request from SYNQT to PCI DSS compliant merchants. It is the iOS counterpart of the [SYNQT Android SDK](https://github.com/synqt-pay/synqt-android-ui): the same API, the same payment sheet, the same field rules and the same wording.
+It covers Synqt API version 2 (spec 2.84): the direct API for all payment methods except CARD, and the hosted Payment Web App. CARD comes from a separate card add-on, available on request from Synqt to PCI DSS compliant merchants. It is the iOS counterpart of the [Synqt Android SDK](https://github.com/synqt-pay/synqt-android-ui): the same API, the same payment sheet, the same field rules and the same wording.
 
 ## How the packages fit together
 
-The SYNQT iOS SDK is three packages, so an app includes only what it uses.
+The Synqt iOS SDK is three packages, so an app includes only what it uses.
 
 | Package | What it holds | Needs | Use it when |
 |---|---|---|---|
-| [synqt-ios-core](https://github.com/synqt-pay/synqt-ios-core) | The API models and client, and nothing else. No UI. The only package that talks to SYNQT. | Nothing from SYNQT but the API. | You build your own checkout screens, or you only call SYNQT from code, such as a service or a background job. |
-| **synqt-ios-ui** (this package) | The payment sheet, its forms, strings, colours and fonts, and the hosted Payment Web App view. | Core | You want SYNQT to draw the payment sheet. This covers every payment method except CARD. |
-| [synqt-ios-card](https://github.com/synqt-pay/synqt-ios-card) | The card fields only: they draw, check and encrypt the card details. | UI (and so Core) | You are PCI DSS compliant, SYNQT has enabled CARD for your merchant account, and you want the sheet to take card payments. |
+| [synqt-ios-core](https://github.com/synqt-pay/synqt-ios-core) | The API models and client, and nothing else. No UI. The only package that talks to Synqt. | Nothing from Synqt but the API. | You build your own checkout screens, or you only call Synqt from code, such as a service or a background job. |
+| **synqt-ios-ui** (this package) | The payment sheet, its forms, strings, colours and fonts, and the hosted Payment Web App view. | Core | You want Synqt to draw the payment sheet. This covers every payment method except CARD. |
+| [synqt-ios-card](https://github.com/synqt-pay/synqt-ios-card) | The card fields only: they draw, check and encrypt the card details. | UI (and so Core) | You are PCI DSS compliant, Synqt has enabled CARD for your merchant account, and you want the sheet to take card payments. |
 
-**Core** is the only package that makes calls to SYNQT, so any app that creates payins or reads their status needs it. It works on its own, with no UI and no card code.
+**Core** is the only package that makes calls to Synqt, so any app that creates payins or reads their status needs it. It works on its own, with no UI and no card code.
 
 **UI** holds only the payment sheet and requires Core. Swift Package Manager installs Core with it, so you add only `synqt-ios-ui`.
 
-**Card** holds only the card fields and requires UI, and so Core. The UI package keeps the header, order summary, Pay button, errors and next steps; Card draws, checks and encrypts the card details and hands them back encrypted. Swift Package Manager installs UI and Core with it. Use the same release of all three. Card is available on request from SYNQT to PCI DSS compliant merchants. An app without it contains no card code, and neither Core nor UI ever sees a card number.
+**Card** holds only the card fields and requires UI, and so Core. The UI package keeps the header, order summary, Pay button, errors and next steps; Card draws, checks and encrypts the card details and hands them back encrypted. Swift Package Manager installs UI and Core with it. Use the same release of all three. Card is available on request from Synqt to PCI DSS compliant merchants. An app without it contains no card code, and neither Core nor UI ever sees a card number.
 
+### Which package do I need?
+
+| You want to | Add | You get |
+|---|---|---|
+| Call Synqt from your own code: your own checkout screens, or a service or job with no screen | `synqt-ios-core` only | The models and the API client. No UI and no card code. |
+| Let Synqt draw the payment sheet for your payers | `synqt-ios-ui` (Swift Package Manager brings Core with it) | The payment sheet and the Payment Web App view, for every payment method except CARD. |
+| Take card payments in the payment sheet | `synqt-ios-ui` and `synqt-ios-card` (Swift Package Manager brings UI and Core with it) | The sheet, plus the card fields. Card is for PCI DSS compliant merchants, on request from Synqt. |
+
+There are three stacks: Core alone, Core with UI, and Core with UI and Card. Every stack includes Core, because only Core talks to Synqt. UI and Card hold only their own part and always need the package below them, so UI cannot be used without Core, and Card cannot be used without UI. There is no card-only setup, and no card package without the sheet. You can start with Core alone and add UI, then Card, later without changing your Core calls. Always use the same release of every package you add.
 
 <!--
 ## Screenshots
@@ -39,14 +48,14 @@ The SYNQT iOS SDK is three packages, so an app includes only what it uses.
 
 | Next step (QR code) | Pay offline (How to pay) | Field error |
 |---|---|---|
-| ![Next step with a QR code](docs/screenshots/next-step-qr.png) | ![How to pay offline](docs/screenshots/pay-offline.png) | ![A field error from SYNQT](docs/screenshots/field-error.png) |
+| ![Next step with a QR code](docs/screenshots/next-step-qr.png) | ![How to pay offline](docs/screenshots/pay-offline.png) | ![A field error from Synqt](docs/screenshots/field-error.png) |
 -->
 
 ## Requirements
 
 - iOS 15 or later. The package also builds for macOS 12 so its tests run on a Mac; the sheet is presented on iOS only.
 - Swift 5.9 or later (Xcode 15+). Every network call is `async`.
-- A backend of your own that mints a SYNQT token for each order. The app never holds the merchant's private key or secret key.
+- A backend of your own that mints a Synqt token for each order. The app never holds the merchant's private key or secret key.
 
 No third-party dependencies.
 
@@ -62,7 +71,7 @@ The SDK is a Swift package, installed from GitHub by version tag.
   targets: [.target(name: "App", dependencies: [.product(name: "SynqtSDK", package: "synqt-ios-ui")])]
   ```
 
-Versions follow semantic versioning. Below 1.0, a minor release (0.2.0) may break the API, so **Up to Next Minor Version** takes only fixes; move to a new minor version on purpose. The card add-on, available to PCI DSS compliant merchants on request from SYNQT, needs the same release of this SDK.
+Versions follow semantic versioning. Below 1.0, a minor release (0.2.0) may break the API, so **Up to Next Minor Version** takes only fixes; move to a new minor version on purpose. The card add-on, available to PCI DSS compliant merchants on request from Synqt, needs the same release of this SDK.
 
 ## Integrating the SDK, step by step
 
@@ -76,7 +85,7 @@ Apps that ship the SDK must include the Phosphor Icons MIT notice and the Instru
 
 ### 2. Add a token endpoint to your backend
 
-SYNQT calls need a short-lived token, and minting one needs the merchant's private key, so this runs on your server only. For each order, your backend:
+Synqt calls need a short-lived token, and minting one needs the merchant's private key, so this runs on your server only. For each order, your backend:
 
 1. Creates a payin ID that is new for this attempt, such as `order-1042-1` (letters, digits, `_` and `-`, at most 250 characters).
 2. Calls `POST /auth-tokens-by-action` with header `X-API-Version: 2` and this body, signed with SHA256withRSA over the exact bytes sent, base64-encoded in an `X-SIGNATURE` header:
@@ -112,7 +121,7 @@ This makes no network call. It throws `SynqtArgumentError` if the payin ID is ma
 
 ### 4. Choose the payment method
 
-Ask SYNQT what this merchant can take for this amount, and keep the ones the sheet supports:
+Ask Synqt what this merchant can take for this amount, and keep the ones the sheet supports:
 
 ```swift
 let offered = try await payin.availablePaymentOptions()
@@ -137,7 +146,7 @@ Task {
             "customerName.lastName": lastName,
         ],
         onPresented: { /* the sheet is on screen */ },
-        onPaymentStarted: { /* details sent to SYNQT: start showing progress, step 6 */ }
+        onPaymentStarted: { /* details sent to Synqt: start showing progress, step 6 */ }
     )
     switch result {
     case nil: break                       // the payer closed the sheet without paying
@@ -151,7 +160,7 @@ Pass in `prefill` whatever your app already knows about the payer. The sheet hid
 
 A `.redirect` means the payer finishes on a bank's page. For `httpMethod` GET, open `url` in a `WKWebView` or Safari. For POST, submit `formData` to it as an HTML form, for example by loading a self-submitting form into a `WKWebView` with `loadHTMLString`. The demo's `PaymentWebView` handles GET.
 
-To skip the sheet and use SYNQT's hosted Payment Web App instead, call `presentPaymentApp` here; see [Other ways to pay](#other-ways-to-pay).
+To skip the sheet and use Synqt's hosted Payment Web App instead, call `presentPaymentApp` here; see [Other ways to pay](#other-ways-to-pay).
 
 ### 6. Show the payer where the payment stands
 
@@ -170,7 +179,7 @@ Stop polling when the payer leaves the screen or `s.status.isFinal` is true. Bef
 
 ### 7. Confirm the payment on your backend
 
-SYNQT posts `{"idEntity":"order-1042-1"}` to your `callbackURL` on every status change. Reply 200 at once, then call `GET /payins/order-1042-1` from your backend and fulfil the order only when `process.status` is `SUCCESS` and the amount matches. The callback carries no status and no signature, and the app's view of the status is not proof of payment.
+Synqt posts `{"idEntity":"order-1042-1"}` to your `callbackURL` on every status change. Reply 200 at once, then call `GET /payins/order-1042-1` from your backend and fulfil the order only when `process.status` is `SUCCESS` and the amount matches. The callback carries no status and no signature, and the app's view of the status is not proof of payment.
 
 ### 8. Go live
 
@@ -181,26 +190,26 @@ Switch to `.live` and your live merchant credentials, test one real payment per 
 `presentPaymentSheet` shows a form sheet (a bottom sheet on iPhone, a centred card on iPad) with:
 
 - the Synqt wordmark, an order summary (amount due, payment method, reference, and the merchant name if the token allows `GET /merchant-info`)
-- one plain-language field per detail the method needs, grouped into sections, with optional fields marked. A section with any mandatory field in it is mandatory as a whole, which is stricter than SYNQT's spec
+- one plain-language field per detail the method needs, grouped into sections, with optional fields marked. A section with any mandatory field in it is mandatory as a whole, which is stricter than Synqt's spec
 - the right keyboard for each field, and checks on length and format before anything is sent
-- a menu of the banks or providers SYNQT returns for this payin and payment method (`POST /payins/!availablePaymentOptions`), instead of raw operator codes. An optional bank field is hidden when SYNQT lists none, as on Capitec Pay, Absa Pay, FNB Pay and Nedbank Pay, which accept no bank code. If the list can't be loaded (the connection fails or SYNQT has a server error, tried three times, 2 seconds apart), a mandatory bank or provider field says so and offers "Try again"
+- a menu of the banks or providers Synqt returns for this payin and payment method (`POST /payins/!availablePaymentOptions`), instead of raw operator codes. An optional bank field is hidden when Synqt lists none, as on Capitec Pay, Absa Pay, FNB Pay and Nedbank Pay, which accept no bank code. If the list can't be loaded (the connection fails or Synqt has a server error, tried three times, 2 seconds apart), a mandatory bank or provider field says so and offers "Try again"
 - a Pay button with the amount, and a processing state with the Synqt Orbit loader while the request runs. It is drawn natively from the designer's Lottie file, so the SDK needs no animation library; it follows light and dark mode and holds still with Reduce Motion on. The sheet closes only from its close button, never by tapping outside it or swiping it down, and the button is covered while a payment is being sent
 
-Fields the app prefills (through `prefill`) are hidden when their value passes its checks, and a section goes when all of its fields are filled in; once the first and last name are filled in, the optional title, middle name and suffix go too. When every mandatory field of a method is filled in this way, the sheet skips the form and pays straight away, showing only the processing screen. If SYNQT refuses a value, the form appears with the error so the payer can correct it. Methods with only optional fields always show their form.
+Fields the app prefills (through `prefill`) are hidden when their value passes its checks, and a section goes when all of its fields are filled in; once the first and last name are filled in, the optional title, middle name and suffix go too. When every mandatory field of a method is filled in this way, the sheet skips the form and pays straight away, showing only the processing screen. If Synqt refuses a value, the form appears with the error so the payer can correct it. Methods with only optional fields always show their form.
 
-When SYNQT accepts a payment the payer finishes in another app (Zapper, SnapScan, UPI and others), the sheet stays open and shows the next step: an "Open Zapper" button, the QR code for scanning from another phone, the amount (or the exact amount SYNQT requires), the reference, and a live "Time left to pay" countdown. The method's app opens by itself once if it is installed: the link is opened as a universal link only, then on the app's own URL scheme where one is known (SnapScan), so nothing needs adding to your Info.plist. If the app isn't installed, the button opens the link in Safari. For Pay offline the next step is "How to pay": the one-time reference in its own card at the top ("Your payment will fail without this reference."), then the bank account to transfer to (account holder, account number, bank and any account type SYNQT sends, then the branch, or the bank code when there is no branch) and the amount, with copy buttons on the values a payer types into their banking app (the amount is copied as a bare number), then a four-point "Before you pay" notice based on the Payment Web App's (`nextStep.payInto`). The notice covers exact amounts, one-time references, transfer fees and banking hours, and third-party payments. Done, or closing the sheet, returns the result. Apps with their own screens get the same details from `CreatePayinResult.instructions`' `nextStep`.
+When Synqt accepts a payment the payer finishes in another app (Zapper, SnapScan, UPI and others), the sheet stays open and shows the next step: an "Open Zapper" button, the QR code for scanning from another phone, the amount (or the exact amount Synqt requires), the reference, and a live "Time left to pay" countdown. The method's app opens by itself once if it is installed: the link is opened as a universal link only, then on the app's own URL scheme where one is known (SnapScan), so nothing needs adding to your Info.plist. If the app isn't installed, the button opens the link in Safari. For Pay offline the next step is "How to pay": the one-time reference in its own card at the top ("Your payment will fail without this reference."), then the bank account to transfer to (account holder, account number, bank and any account type Synqt sends, then the branch, or the bank code when there is no branch) and the amount, with copy buttons on the values a payer types into their banking app (the amount is copied as a bare number), then a four-point "Before you pay" notice based on the Payment Web App's (`nextStep.payInto`). The notice covers exact amounts, one-time references, transfer fees and banking hours, and third-party payments. Done, or closing the sheet, returns the result. Apps with their own screens get the same details from `CreatePayinResult.instructions`' `nextStep`.
 
-If SYNQT refuses the payment, the reason appears in the sheet under the field it is about, so the payer can fix it and try again. VoiceOver reads every error out as it appears, and at the largest accessibility text sizes the summary and account details stack each label above its value. The sheet follows the phone's light or dark setting, also when it changes while the sheet is open, even when the app forces one of its own; and text grows with Dynamic Type. On iOS 15 and 16 a change made while the sheet is open shows once the app is active again (after Control Center or Settings), so an automatic switch at sunset waits until then.
+If Synqt refuses the payment, the reason appears in the sheet under the field it is about, so the payer can fix it and try again. VoiceOver reads every error out as it appears, and at the largest accessibility text sizes the summary and account details stack each label above its value. The sheet follows the phone's light or dark setting, also when it changes while the sheet is open, even when the app forces one of its own; and text grows with Dynamic Type. On iOS 15 and 16 a change made while the sheet is open shows once the app is active again (after Control Center or Settings), so an automatic switch at sunset waits until then.
 
 `prefill` takes field paths such as `emailAddress`, `phoneNumber` or `customerName.lastName`. Pre-filled fields stay editable.
 
 What the app hears from the sheet, in order:
 
 1. `onPresented` runs once the sheet is on screen. Before that the SDK fetches the bank list and merchant name, so there is a short gap after the call.
-2. `onPaymentStarted` runs each time the payer's details pass the sheet's checks and go to SYNQT, whether the payer tapped Pay or the sheet paid straight away. From here `payin.status()` has something to report; until then SYNQT answers HTTP 410 for the payin ID. If SYNQT refuses the details there may still be no payin, and a corrected retry runs it again.
+2. `onPaymentStarted` runs each time the payer's details pass the sheet's checks and go to Synqt, whether the payer tapped Pay or the sheet paid straight away. From here `payin.status()` has something to report; until then Synqt answers HTTP 410 for the payin ID. If Synqt refuses the details there may still be no payin, and a corrected retry runs it again.
 3. The call returns once the sheet has closed: nil if the payer closed it without paying, otherwise the result.
 
-Cancelling the task that called `presentPaymentSheet` closes the sheet and returns nil, even if SYNQT already accepted the payment, so check `payin.status()` after a cancel.
+Cancelling the task that called `presentPaymentSheet` closes the sheet and returns nil, even if Synqt already accepted the payment, so check `payin.status()` after a cancel.
 
 ## Other ways to pay
 
@@ -213,9 +222,9 @@ let result = try await payin.create(.capitecPay(.init(
 )))
 ```
 
-Retrying `create` after a network failure is safe: if SYNQT already has the payin, the SDK fetches it instead of creating another.
+Retrying `create` after a network failure is safe: if Synqt already has the payin, the SDK fetches it instead of creating another.
 
-**Use SYNQT's hosted Payment Web App** when you don't want any payment UI in the app:
+**Use Synqt's hosted Payment Web App** when you don't want any payment UI in the app:
 
 ```swift
 let result = await payin.presentPaymentApp(from: viewController, merchantCode: "MID",
@@ -235,14 +244,14 @@ let status = try await payin.status() // either way, ask where the payment stand
 
 ## API reference
 
-Everything a merchant's app uses, in the order an integration uses it. Each call needs a token that allows its SYNQT operation: a `PAYIN_CREATE` token covers creating the payin, its payment options and its status, while `paymentOperators` and the merchant name in the sheet need operations your backend adds when it mints the token.
+Everything a merchant's app uses, in the order an integration uses it. Each call needs a token that allows its Synqt operation: a `PAYIN_CREATE` token covers creating the payin, its payment options and its status, while `paymentOperators` and the merchant name in the sheet need operations your backend adds when it mints the token.
 
 ### 1. Set up
 
 | Type or call | What it does |
 |---|---|
 | `Synqt(_ environment:, session: = .shared)` | The entry point for one environment. Pass your own `URLSession` to control timeouts or proxies. |
-| `Synqt.Environment` | `.sandbox`, `.live` or `.stable` (see the table below). |
+| `Synqt.Environment` | `.sandbox` or `.live` (see the table below). |
 | `environment.apiBaseURL`, `environment.paymentAppBaseURL` | The base URLs, for your backend's own calls such as minting tokens. |
 | `synqt.payin(token:payinID:money:returnURL:callbackURL:)` | One order's `Payin`. `payinID` is your own order ID (letters, digits, `_` and `-`, at most 250) and must match the token. Throws `SynqtArgumentError` for a malformed ID. |
 | `Money(amount:currencyCode:)` | An amount as a `Decimal`, never rounded. Its `description` is the house format, such as `R1,250.00`. |
@@ -250,18 +259,17 @@ Everything a merchant's app uses, in the order an integration uses it. Each call
 
 | Environment | API | Use |
 |---|---|---|
-| `.sandbox` | `api.sandbox.synqt.io` | Testing. The amount decides the outcome (see SYNQT's sandbox docs). |
+| `.sandbox` | `api.sandbox.synqt.io` | Testing. The amount decides the outcome (see Synqt's sandbox docs). |
 | `.live` | `api.synqt.io` | Real payments. |
-| `.stable` | `api.stable.aopay.io` | SYNQT's internal development platform. Not for merchants. |
 
 ### 2. Choose a payment method
 
 | Type or call | What it does |
 |---|---|
-| `payin.availablePaymentOptions(segmentCode: = nil)` | `[PaymentOption]`: the methods SYNQT allows for this merchant and amount. |
+| `payin.availablePaymentOptions(segmentCode: = nil)` | `[PaymentOption]`: the methods Synqt allows for this merchant and amount. |
 | `PaymentOption` | `code`, `operators` (its banks or providers), `segmentCode`, and `name`, the payer-facing name (nil for methods the sheet doesn't support). |
 | `Synqt.directPaymentMethods` | `[DirectPaymentMethod]`: the methods the sheet can collect details for, each with `code` and `name`. |
-| `synqt.paymentOperators(token:)` | `[PaymentOperator]`: every bank and provider SYNQT knows, each with `code`, `name` and `externalProviders`. |
+| `synqt.paymentOperators(token:)` | `[PaymentOperator]`: every bank and provider Synqt knows, each with `code`, `name` and `externalProviders`. |
 
 `paymentOperators` is not tied to a payin, and a `PAYIN_CREATE` token cannot call it. Your backend mints a token with `POST /auth-tokens` and the operation `GET /payment-operators`. It lists the whole system; to see what one merchant can use for a given amount, use `availablePaymentOptions`.
 
@@ -273,8 +281,8 @@ Pick one of three ways.
 |---|---|
 | `payin.presentPaymentSheet(from:paymentMethodCode:prefill:customerIP:onPresented:onPaymentStarted:)` | The Synqt payment sheet. Returns `CreatePayinResult?` once it has closed: nil when the payer closed it without paying. See [The payment sheet](#the-payment-sheet). |
 | `payin.create(_ paymentMethod:, customerIP: = nil)` | Your own UI: send a `PaymentMethod` you built. Returns `CreatePayinResult`. |
-| `PaymentMethod` | One case per method (`.capitecPay(...)`, `.zapperQr(...)` and the rest), each with its own struct of fields, following SYNQT's spec. |
-| `payin.presentPaymentApp(from:merchantCode:paymentMethodCode:prefill:extra:onPresented:)` | SYNQT's hosted Payment Web App, inside your app. Returns `PaymentAppResult` once it has closed. |
+| `PaymentMethod` | One case per method (`.capitecPay(...)`, `.zapperQr(...)` and the rest), each with its own struct of fields, following Synqt's spec. |
+| `payin.presentPaymentApp(from:merchantCode:paymentMethodCode:prefill:extra:onPresented:)` | Synqt's hosted Payment Web App, inside your app. Returns `PaymentAppResult` once it has closed. |
 | `PaymentAppResult` | `.returned(URL)`: the payer reached `returnURL`, with whatever the Payment Web App added to it. `.closed`: the payer tapped Close, or the task was cancelled. |
 | `payin.openPaymentApp(merchantCode:paymentMethodCode:prefill:extra:)` | The Payment Web App in Safari. Returns once Safari has it; the payer comes back through `returnURL` as a universal link. |
 | `payin.paymentAppURL(merchantCode:paymentMethodCode:prefill:extra:)` | The Payment Web App's URL, for a web view of your own. |
@@ -286,7 +294,7 @@ Pick one of three ways.
 | Type or call | What it does |
 |---|---|
 | `CreatePayinResult.redirect(httpMethod:url:formData:)` | Send the payer to `url`. GET: open it. POST: submit `formData` to it, for example in a `WKWebView`. |
-| `CreatePayinResult.instructions(paymentMethod:nextStep:)` | The payer finishes elsewhere. `paymentMethod` is SYNQT's full `PaymentMethodResponse`; `nextStep` gathers what to show. The sheet already shows it. |
+| `CreatePayinResult.instructions(paymentMethod:nextStep:)` | The payer finishes elsewhere. `paymentMethod` is Synqt's full `PaymentMethodResponse`; `nextStep` gathers what to show. The sheet already shows it. |
 | `NextStep` | `appLink` (open on this phone), `qrCodeImageURL` (a temporary image link) or `qrCodeData` (draw your own), `amountToPay` (if set, the payer must pay exactly this), `reference`, `expiresAt` (ISO 8601) and `payInto` (Pay offline: the account to transfer to, with `accountName`, `accountNumber`, `accountType`, `bankName`, `bankCode` and `bankBranch`). |
 | `payin.setExternalReference(_:)` | Sends the payer's bank or UTR reference, for methods that need it. |
 
@@ -294,24 +302,24 @@ Pick one of three ways.
 
 | Type or call | What it does |
 |---|---|
-| `payin.status()` | `PayinStatus` for this payin, at any time once a payment has been sent. HTTP 410 means SYNQT has no payin with this ID yet. |
+| `payin.status()` | `PayinStatus` for this payin, at any time once a payment has been sent. HTTP 410 means Synqt has no payin with this ID yet. |
 | `PayinStatus` | `status`, `requested`, `fee`, `isTest`, `failureReason`, `paymentMethod` (a `PaymentMethodResponse`), `createdAt` and `processedAt`. |
 | `PayinStatus.Status` | `.processing`, `.success`, `.failed`, `.refused`, or `.unknown` for a status this SDK version doesn't know (treat it like processing). `isFinal` is true for success, failed and refused. |
 | `FailureReason` | `code`, `message` (written for the merchant), `failedAt`, and `payerMessage`, the wording to show the payer. |
 
-The app's view of the status is for display only. SYNQT calls your `callbackURL` on every status change, and only your backend's own `GET /payins/{id}` decides that an order is paid.
+The app's view of the status is for display only. Synqt calls your `callbackURL` on every status change, and only your backend's own `GET /payins/{id}` decides that an order is paid.
 
 ### 6. Errors
 
 | Error | When |
 |---|---|
-| `SynqtAPIError` | SYNQT refused the request. `httpCode` and `errors`, a list of `Reason` with `code`, `field` and `description`. A 406 is a business error such as `INVALID_PHONE_NUMBER`, and `field` names the input it is about. |
+| `SynqtAPIError` | Synqt refused the request. `httpCode` and `errors`, a list of `Reason` with `code`, `field` and `description`. A 406 is a business error such as `INVALID_PHONE_NUMBER`, and `field` names the input it is about. |
 | `SynqtArgumentError` | Something the app passed can't be sent: a malformed payin ID, an unknown method code, a method missing a field. `message`, and `path` naming the field. |
 | `URLError` | Network failures. |
 
-`SynqtAPIError` never contains the raw response, because SYNQT echoes what the payer typed in it.
+`SynqtAPIError` never contains the raw response, because Synqt echoes what the payer typed in it.
 
-A payment method response that doesn't fit its model (a field of an unexpected type) reads as `.unknown(paymentMethodCode:)` rather than failing, so a payin SYNQT has created never surfaces as an error; `nextStep` is read separately and still works.
+A payment method response that doesn't fit its model (a field of an unexpected type) reads as `.unknown(paymentMethodCode:)` rather than failing, so a payin Synqt has created never surfaces as an error; `nextStep` is read separately and still works.
 
 A payin ID can be used once. Calling `create` again with the same ID is a safe retry and returns the existing payin, but only for the same payment method. If the ID was already used with another method, `create` throws `SynqtAPIError` with HTTP 409 and the code `PAYIN_ALREADY_STARTED`, and the sheet tells the payer to start a new payment. Use a new payin ID and token for each attempt.
 
@@ -336,21 +344,21 @@ Every piece of text the SDK shows a payer is a localized string, so the sheet fo
 - `Sources/SynqtSDK/Resources/en.lproj/Synqt.strings`: the sheet's own text (headings, buttons, next-step and error messages), generated with the forms.
 - `Sources/SynqtSDK/Resources/en.lproj/SynqtForm.strings`: method names, field labels, hints, validation messages and tile questions. Its keys are the ones `MethodFormData.swift` uses, so change both together.
 
-The keys are the Android SDK's string resource names, so one translation can serve both platforms. To add a language, copy both files to `<language>.lproj` (for example `af.lproj` or `zu.lproj`) and translate the text, keeping the keys and the `%1$@` placeholders. A string with no translation falls back to English. Two things stay in English whatever the language: SYNQT's own error descriptions and bank or provider names, which come from SYNQT's servers.
+The keys are the Android SDK's string resource names, so one translation can serve both platforms. To add a language, copy both files to `<language>.lproj` (for example `af.lproj` or `zu.lproj`) and translate the text, keeping the keys and the `%1$@` placeholders. A string with no translation falls back to English. Two things stay in English whatever the language: Synqt's own error descriptions and bank or provider names, which come from Synqt's servers.
 
 ## Security and compliance
 
 - Never put the merchant's private key or secret key in an app. Tokens come from your backend, one per order, locked to the amount.
 - Only your backend's own status check proves a payment. The return URL, the sheet closing and `payin.status()` do not.
 - This SDK has no card code. CARD is offered only with the separate card add-on, for PCI DSS compliant merchants, which draws, checks and encrypts the card fields itself. The add-on uses this SDK's add-on API (Swift SPI `SynqtAddon`), which apps never need.
-- The SDK ships an Apple privacy manifest (`Sources/SynqtSDK/Resources/PrivacyInfo.xcprivacy`) declaring the payer details it sends to SYNQT; Xcode adds it to your app's privacy report.
+- The SDK ships an Apple privacy manifest (`Sources/SynqtSDK/Resources/PrivacyInfo.xcprivacy`) declaring the payer details it sends to Synqt; Xcode adds it to your app's privacy report.
 - Payment details include personal information (ID numbers, account numbers, phone numbers, emails) covered by POPIA. Don't log requests, responses or `SynqtAPIError` descriptions alongside customer data.
 
-## Payment method models and the SYNQT API version
+## Payment method models and the Synqt API version
 
-The payment method models (`PaymentMethods.swift`), the sheet's fields (`MethodFormData.swift`), all of the sheet's text (`SynqtForm.strings` and `Synqt.strings`), the colours (`UI/SynqtColors.swift`) and the shared field test cases (`FieldCasesTests.swift`) are generated from SYNQT's OpenAPI spec and SYNQT's shared tables. CARD's raw card number fields are left out of this SDK, as they put the app in PCI DSS scope; only the card add-on has them.
+The payment method models (`PaymentMethods.swift`), the sheet's fields (`MethodFormData.swift`), all of the sheet's text (`SynqtForm.strings` and `Synqt.strings`), the colours (`UI/SynqtColors.swift`) and the shared field test cases (`FieldCasesTests.swift`) follow Synqt's OpenAPI spec. CARD's raw card number fields are left out of this SDK, as they put the app in PCI DSS scope; only the card add-on has them.
 
-They follow SYNQT API 2.84 today, and the spec lives with the generator app. A new SYNQT API version updates these three files in one commit, and every SYNQT SDK moves to the same version together, so they all ask payers for the same things in the same words.
+They follow Synqt API 2.84. A new Synqt API version arrives as a new SDK release, and every Synqt SDK moves to the same version together, so they all ask payers for the same things in the same words.
 
 The Android README describes the South African mandatory fields, the "at least one of" tiles and the ID or passport question.
 
@@ -360,7 +368,7 @@ One module, `SynqtSDK`, with its sources grouped by feature under `Sources/Synqt
 
 | Folder | What it holds |
 |---|---|
-| `Client/` | The entry points apps call (`Synqt`, `Payin`), the Payment Web App presenter, and the parsing of SYNQT's responses. |
+| `Client/` | The entry points apps call (`Synqt`, `Payin`), the Payment Web App presenter, and the parsing of Synqt's responses. |
 | `Models/` | The public types apps read and send: `PaymentMethod` and `PaymentMethodResponse`, the payin results (`Money`, `NextStep`, `PayinStatus` and the rest), and the error types. |
 | `PaymentSheet/` | The sheet's form definitions and their data, its state (`PaymentSheetModel`), its SwiftUI views, and the UIKit presenter. |
 | `UI/` | The public Synqt-styled components and theme, icons and the loader. |
@@ -379,6 +387,6 @@ The demo app lives in the [synqt-examples](https://github.com/synqt-pay/synqt-ex
 
 This SDK is licensed under the Apache License 2.0; see `LICENSE` and `NOTICE`. The bundled fonts and icons come under their own licences (Instrument Sans under the SIL Open Font License, Phosphor icons under MIT), listed in `THIRD_PARTY_NOTICES.md`.
 
-## Status
+## Swift language mode
 
-Built with Xcode 27.1 for the iOS Simulator with no warnings, and the test suite passes on it (58 tests). The package declares Swift tools 5.9, so it builds in Swift 5 language mode by default; forced into Swift 6 language mode (`SWIFT_VERSION=6`) it and the card add-on also build for the iOS Simulator without errors or warnings. The sheet has been opened in the Simulator from the demo app, in light and dark, with a placeholder token.
+The package declares Swift tools 5.9, so it builds in Swift 5 language mode by default. It also builds in Swift 6 language mode (`SWIFT_VERSION=6`).
