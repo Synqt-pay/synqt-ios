@@ -7,7 +7,7 @@ let local = ProcessInfo.processInfo.environment["SYNQT_LOCAL"] == "1"
 // Package identity: the folder name for a path, the URL's last component for a git URL.
 let core: (dependency: Package.Dependency, identity: String) = local
     ? (.package(path: "../ios-core"), "ios-core")
-    : (.package(url: "https://github.com/synqt-pay/synqt-ios-core.git", .upToNextMinor(from: "0.1.0")), "synqt-ios-core")
+    : (.package(url: "https://github.com/synqt-pay/synqt-ios-core.git", .upToNextMinor(from: "0.3.1")), "synqt-ios-core")
 
 let package = Package(
     name: "SynqtUI",

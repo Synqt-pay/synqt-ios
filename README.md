@@ -63,15 +63,15 @@ No third-party dependencies.
 
 The SDK is a Swift package, installed from GitHub by version tag.
 
-- **Xcode:** **File > Add Package Dependencies**, enter `https://github.com/synqt-pay/synqt-ios-ui.git`, choose **Up to Next Minor Version** from `0.1.0`, and add the `SynqtSDK` library to your app target.
+- **Xcode:** **File > Add Package Dependencies**, enter `https://github.com/synqt-pay/synqt-ios-ui.git`, choose **Up to Next Minor Version** from `0.3.1`, and add the `SynqtSDK` library to your app target.
 - **Package.swift:**
 
   ```swift
-  dependencies: [.package(url: "https://github.com/synqt-pay/synqt-ios-ui.git", .upToNextMinor(from: "0.1.0"))],
+  dependencies: [.package(url: "https://github.com/synqt-pay/synqt-ios-ui.git", .upToNextMinor(from: "0.3.1"))],
   targets: [.target(name: "App", dependencies: [.product(name: "SynqtSDK", package: "synqt-ios-ui")])]
   ```
 
-Versions follow semantic versioning. Below 1.0, a minor release (0.2.0) may break the API, so **Up to Next Minor Version** takes only fixes; move to a new minor version on purpose. The card add-on, available to PCI DSS compliant merchants on request from Synqt, needs the same release of this SDK.
+Versions follow semantic versioning. Below 1.0, a minor release (0.4.0) may break the API, so **Up to Next Minor Version** takes only fixes; move to a new minor version on purpose. The card add-on, available to PCI DSS compliant merchants on request from Synqt, needs the same release of this SDK.
 
 ## Integrating the SDK, step by step
 

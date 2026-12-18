@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (Unreleased)
+## 0.3.1 (Unreleased)
 
 First public release, at `https://github.com/synqt-pay/synqt-ios`. Versions restart at 0.1.0.
 
